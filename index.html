@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M/S. Rahamania Enterprise | Industrial Hardware, Pipes, Valves & Structural Supplier</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0056b3;
+            --dark-blue: #003d82;
+            --logo-purple: #4a2c82;
+            --logo-green: #2e8b57;
+            --light-bg: #f4f7fa;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 8px 5%;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .top-bar a {
+            color: var(--white);
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        /* Navbar */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .brand-text h1 {
+            font-size: 20px;
+            color: var(--primary-blue);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-text span {
+            font-size: 11px;
+            color: var(--logo-green);
+            font-weight: 600;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-blue);
+        }
+
+        .btn-quote {
+            background-color: var(--logo-green);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .btn-quote:hover {
+            background-color: #236b43;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 45, 98, 0.85), rgba(74, 44, 130, 0.85)), 
+                        url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1600&q=80') center/cover;
+            color: var(--white);
+            padding: 100px 5%;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            max-width: 750px;
+            margin: 0 auto 30px;
+            font-size: 16px;
+            color: #e2e8f0;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 12px 28px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid var(--primary-blue);
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            border-color: var(--white);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--white);
+            color: var(--white);
+            padding: 12px 28px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--dark-blue);
+        }
+
+        /* Section Common */
+        section {
+            padding: 70px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h3 {
+            font-size: 30px;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .section-title .line {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, var(--logo-purple), var(--logo-green));
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Products Grid */
+        .bg-light {
+            background-color: var(--light-bg);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 30px 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-blue);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-top-color: var(--logo-green);
+        }
+
+        .product-icon {
+            font-size: 36px;
+            color: var(--logo-purple);
+            margin-bottom: 15px;
+        }
+
+        .product-card h4 {
+            font-size: 19px;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .product-card ul {
+            list-style: none;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .product-card ul li {
+            margin-bottom: 6px;
+        }
+
+        .product-card ul li i {
+            color: var(--logo-green);
+            margin-right: 8px;
+        }
+
+        /* About & Proprietor */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-box {
+            background: var(--light-bg);
+            padding: 30px;
+            border-left: 5px solid var(--logo-purple);
+            border-radius: 6px;
+        }
+
+        .proprietor-badge {
+            display: inline-block;
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        /* Branches & Contact */
+        .branches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .branch-card {
+            background: var(--white);
+            border: 1px solid #e2e8f0;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+        }
+
+        .branch-card h4 {
+            color: var(--logo-purple);
+            margin-bottom: 10px;
+            font-size: 17px;
+        }
+
+        .branch-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Inquiry Form */
+        .contact-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 35px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--dark-blue);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            color: #cbd5e1;
+            padding: 40px 5% 20px;
+            text-align: center;
+        }
+
+        .footer-info {
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .copyright {
+            border-top: 1px solid #1e293b;
+            padding-top: 15px;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .hero h2 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Info Bar -->
+    <div class="top-bar">
+        <div>
+            <a href="tel:01710596533"><i class="fas fa-phone-alt"></i> 01710-596533</a>
+            <a href="tel:01815655729"><i class="fas fa-mobile-alt"></i> 01815-655729</a>
+        </div>
+        <div>
+            <a href="mailto:amin.rahamaniaenterprise07@gmail.com"><i class="fas fa-envelope"></i> amin.rahamaniaenterprise07@gmail.com</a>
+        </div>
+    </div>
+
+    <!-- Header & Custom SVG Logo -->
+    <header>
+        <a href="#" class="brand">
+            <!-- Custom SVG matching the Purple Circle & Green 'R' Logo -->
+            <svg width="48" height="48" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="45" fill="#4a2c82" />
+                <path d="M32 72 L38 28 Q58 26 60 40 Q61 52 44 53 L64 72" stroke="#ffffff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M32 72 L38 28 Q58 26 60 40 Q61 52 44 53 L64 72" stroke="#2e8b57" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="brand-text">
+                <h1>M/S. RAHAMANIA ENTERPRISE</h1>
+                <span>Importer, Indentor & Industrial Order Supplier</span>
+            </div>
+        </a>
+
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#branches">Sales Centers</a></li>
+            </ul>
+        </nav>
+
+        <a href="#contact" class="btn-quote">Get a Quote</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h2>Complete Industrial Pipe, Valve & Structural Solutions</h2>
+        <p>Deals In: All Kinds of Industrial Hardware, Tools, Machinery, Marine Equipments, G.I. Pipe, M.S. Pipe, S.S. Pipe & Fittings, Boiler, Water, Steam, Gas Valves, Pneumatic & Hydraulic Utility Solutions.</p>
+        <div class="hero-btns">
+            <a href="#products" class="btn-primary">Explore Our Products</a>
+            <a href="#contact" class="btn-outline">Request Price List</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="bg-light">
+        <div class="section-title">
+            <h3>Our Core Product Categories</h3>
+            <div class="line"></div>
+        </div>
+
+        <div class="products-grid">
+            <!-- Card 1: Pipes & Fittings -->
+            <div class="product-card">
+                <div class="product-icon"><i class="fas fa-grip-lines"></i></div>
+                <h4>Industrial Pipes & Fittings</h4>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> G.I. Pipe (Galvanized Iron)</li>
+                    <li><i class="fas fa-check-circle"></i> M.S. Pipe (Mild Steel Seamless/ERW)</li>
+                    <li><i class="fas fa-check-circle"></i> S.S. Pipe (Stainless Steel 304/316)</li>
+                    <li><i class="fas fa-check-circle"></i> Elbows, Tees, Flanges & Reducers</li>
+                </ul>
+            </div>
+
+            <!-- Card 2: Industrial Valves -->
+            <div class="product-card">
+                <div class="product-icon"><i class="fas fa-faucet"></i></div>
+                <h4>Gate Valves & Utility Valves</h4>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Cast Iron & Cast Steel Gate Valves</li>
+                    <li><i class="fas fa-check-circle"></i> High-Pressure Boiler & Steam Valves</li>
+                    <li><i class="fas fa-check-circle"></i> Water & Gas Control Valves</li>
+                    <li><i class="fas fa-check-circle"></i> Globe, Ball, Butterfly & Check Valves</li>
+                </ul>
+            </div>
+
+            <!-- Card 3: Structural & Hardware -->
+            <div class="product-card">
+                <div class="product-icon"><i class="fas fa-cubes"></i></div>
+                <h4>Structural Steel & Hardware</h4>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> M.S. Angle, Channel, Flat Bar & Plates</li>
+                    <li><i class="fas fa-check-circle"></i> Structural Fabrication Materials</li>
+                    <li><i class="fas fa-check-circle"></i> Heavy-Duty Industrial Fasteners & Bolts</li>
+                    <li><i class="fas fa-check-circle"></i> Workshop & Mechanical Tools</li>
+                </ul>
+            </div>
+
+            <!-- Card 4: Marine & Pneumatic -->
+            <div class="product-card">
+                <div class="product-icon"><i class="fas fa-cogs"></i></div>
+                <h4>Marine, Pneumatic & Hydraulic</h4>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Marine & Shipyard Equipments</li>
+                    <li><i class="fas fa-check-circle"></i> Pneumatic Cylinders & Air Fittings</li>
+                    <li><i class="fas fa-check-circle"></i> Hydraulic Hoses & Utility Solutions</li>
+                    <li><i class="fas fa-check-circle"></i> Industrial Machinery Spare Parts</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-title">
+            <h3>About M/S. Rahamania Enterprise</h3>
+            <div class="line"></div>
+        </div>
+
+        <div class="about-grid">
+            <div>
+                <span class="proprietor-badge">Proprietor: Md. Nurul Amin (Amin)</span>
+                <h4 style="font-size: 22px; margin-bottom: 15px;">Trusted Industrial & Marine Supplier in Chattogram</h4>
+                <p style="color: var(--text-muted); margin-bottom: 15px;">
+                    <strong>M/S. Rahamania Enterprise</strong> is a leading Sales Indentor, Importer, and General Order Supplier based in Chattogram, Bangladesh. We specialize in supplying high-grade industrial pipes, gate valves, structural steel materials, and marine hardware to shipyards, factories, power plants, and construction projects.
+                </p>
+                <p style="color: var(--text-muted);">
+                    With three strategic sales centers across Doublemooring and Pahartali (Sagorika Road), we ensure rapid delivery and authentic quality for every industrial requirement.
+                </p>
+            </div>
+
+            <div class="about-box">
+                <h4 style="color: var(--primary-blue); margin-bottom: 15px;">Why Choose Us?</h4>
+                <ul style="list-style: none; font-size: 15px;">
+                    <li style="margin-bottom: 10px;"><i class="fas fa-star" style="color: var(--logo-green);"></i> <strong>Ready Stock:</strong> Huge inventory of G.I, M.S, S.S Pipes & Gate Valves.</li>
+                    <li style="margin-bottom: 10px;"><i class="fas fa-star" style="color: var(--logo-green);"></i> <strong>Direct Importer:</strong> Competitive wholesale pricing for bulk & project orders.</li>
+                    <li style="margin-bottom: 10px;"><i class="fas fa-star" style="color: var(--logo-green);"></i> <strong>3 Locations in Ctg:</strong> Fast dispatch from Madarbari & Sagorika Road.</li>
+                    <li><i class="fas fa-star" style="color: var(--logo-green);"></i> <strong>Technical Reliability:</strong> Certified boiler, steam, hydraulic & marine components.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sales Centers & Contact -->
+    <section id="branches" class="bg-light">
+        <div class="section-title">
+            <h3>Our Sales Centers in Chattogram</h3>
+            <div class="line"></div>
+        </div>
+
+        <div class="branches-grid">
+            <div class="branch-card">
+                <h4><i class="fas fa-map-marker-alt"></i> Sales Center - 01</h4>
+                <p>Shah Amanath Truck Terminal Market, Shop No.-4, West Madarbari, D.T Road, Doublemooring, Chattogram.</p>
+            </div>
+
+            <div class="branch-card">
+                <h4><i class="fas fa-map-marker-alt"></i> Sales Center - 02</h4>
+                <p>Holding 231, Opposite Side Tong Fokir Mazar, West Madarbari, D.T Road, Doublemooring, Chattogram.</p>
+            </div>
+
+            <div class="branch-card">
+                <h4><i class="fas fa-map-marker-alt"></i> Sales Center - 03</h4>
+                <p>Pahartali, Sagorika Road, Chattogram.</p>
+            </div>
+        </div>
+
+        <div id="contact" class="contact-form">
+            <h4 style="text-align: center; color: var(--primary-blue); margin-bottom: 20px; font-size: 22px;">Send an Order Inquiry / Request Quotation</h4>
+            <form onsubmit="alert('Thank you! Your inquiry for M/S. Rahamania Enterprise has been submitted.'); return false;">
+                <div class="form-group">
+                    <input type="text" placeholder="Your Name / Company Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" placeholder="Mobile Number (e.g., 017XXXXXXXX)" required>
+                </div>
+                <div class="form-group">
+                    <select>
+                        <option value="">Select Required Category</option>
+                        <option value="pipes">G.I. / M.S. / S.S. Pipe & Fittings</option>
+                        <option value="valves">Gate Valve / Steam / Boiler Valve</option>
+                        <option value="structural">Structural Materials & Hardware</option>
+                        <option value="marine">Marine / Pneumatic / Hydraulic</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea rows="4" placeholder="Write item details, sizes, or quantities..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Submit Inquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-info">
+            <h4 style="color: var(--white); font-size: 18px; margin-bottom: 8px;">M/S. RAHAMANIA ENTERPRISE</h4>
+            <p>Proprietor: Md. Nurul Amin (Amin) | Mobile: 01710-596533, 01815-655729</p>
+            <p>Email: amin.rahamaniaenterprise07@gmail.com | Web: www.rahamaniaenterprisebd.com</p>
+        </div>
+        <div class="copyright">
+            &copy; 2026 M/S. Rahamania Enterprise. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
